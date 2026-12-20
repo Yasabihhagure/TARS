@@ -1,5 +1,7 @@
 # TARSコンバートガイドライン (Conversion Guidelines) Version 1.0.0
 
+[English](#english) | 日本語
+
 このドキュメントは、既存のTTRPGルールブックをTARS（TTRPG-AI 構造化記述標準仕様書 1.0.0）形式に変換する際の作業手順と注意点をまとめたものです。
 **「抜け漏れなく、かつ原文にないルールを勝手に追加しない（幻覚を見ない）」** ことを最優先とします。
 
@@ -107,3 +109,119 @@
 
 - `# TODO:` または `# FIXME:` というTOONコメントをブロック内に残します。
 - 必要に応じて `task.md` にサブタスクを追加し、忘れないようにします。
+
+---
+
+# English
+
+This is an English translation of the Japanese text above. If they differ, the Japanese text is authoritative.
+
+**TARS Conversion Guidelines Version 1.0.0**
+
+This document summarizes the work procedure and points of caution for converting an existing TTRPG rulebook into the TARS (TTRPG-AI Structured Description Standard Specification 1.0.0) format.
+The top priority is **"no omissions, and no adding rules that are not in the original text (no hallucination)"**.
+
+## 1. Basic Principles of Conversion
+
+1. **Fidelity**: Structure what is written in the rulebook as it is. Anything not written is explicitly marked as "Undefined" or "GM Discretion", and is never invented.
+2. **Completeness**: Map even the most trivial rule or data to some TARS file without fail.
+3. **Separation**: Clearly separate "rules (mechanics)" from "data (numbers and lists)".
+4. **Abstraction**: Remove the literary expressions of the original text and extract only "numbers", "procedures", and "causal relationships" (plugin construction meta-specification).
+5. **Atomicity**: Do not pack a large resolution flow or logic into one UID; split it into single procedures with a chain of pointers (`@`).
+
+## 2. Conversion Procedure (Reference Workflow)
+
+Proceed with the work by following the steps below.
+
+### Step 1: Extraction and Listing
+
+First read through the original text and create a "Source Elements List" for mapping to the components of TARS.
+This list becomes the blueprint of the conversion work and is used for the later completeness check.
+
+**Items to list**:
+
+1. **Terms**: Game-specific terms (e.g., "iteration", "number of actions", "stress check").
+2. **Rules (Mechanics)**: Logic such as resolution formulas, resource changes, and state transitions.
+3. **Data**: List data such as skill names, item names, and event tables.
+4. **Undefined items**: Elements that are not stated but are needed for play (e.g., a concrete experience point table).
+
+**Deliverable**: `source_elements.md`
+
+### Step 2: UID Design and Namespace Assignment
+
+For the elements extracted in `source_elements.md`, assign a Namespace and ID (UID) based on the Universal UID naming convention.
+Split the files based on this.
+
+| Genre (Namespace) | What to write | Example file types | TOON example |
+| :--- | :--- | :--- | :--- |
+| `rule` | Resolution procedures, formulas, progression flows | `rule_core.md`, `rule_combat.md` | `[rule:combat:attack]` |
+| `table` | Static data, matrices, lists | `data_events.md`, `data_weapons.md` | `[table:mod:difficulty]` |
+| `entity` | In-world entities, characters, places, items | `character_template.md`, `items.md` | `[entity:pc:active]` |
+| `meta` | Management information, sources, term conversion and tag definitions | `system_meta.md` | `[meta:term:iteration]` |
+
+### Step 3: Implementation in TOON Format
+
+Based on the designed UIDs, implement the data in **TOON (Token-Optimized Object Notation)** format inside Markdown files.
+
+- **Checklist method**: Once something is implemented, mark its item in `source_elements.md` with `[x]`.
+- **Conversion to TOON**:
+  - Tabular data is converted into a flat list format declared with a UID, not the conventional Markdown table (example: `easy 6`).
+  - Do not leave "see page XX" or "go to XX" as written in the original; always replace them with a description that uses `@UID` (pointer reference) (example: `@rule:flow:action_success`).
+  - When a rule process has a resolution such as "ability score + skill", write it concisely as pseudocode or a formula in the `logic` key.
+- **Standard-term mapping**: Game-specific coined terms (e.g., when "Strength (STR)" is called "Might (POW)") should, as far as possible, be abstracted and mapped to TARS standard terms (`strength`, `health`, etc.) for internal resolution.
+
+### Step 4: Coverage Check
+
+After all files are created, review `source_elements.md` and confirm that there are no unchecked items (missed implementations).
+This prevents things such as "omitting the skill growth rules".
+
+### Step 5: Handling Undefined Items
+
+When you find an element that is not stated in the original text but is needed for play:
+
+- **NG**: The AI makes up a rule by adjusting the balance on its own (such as "quality = amount of work / time").
+- **OK**: Put an annotation such as `> [!WARNING] Undefined in Source` in the TARS file, and mark it as "GM discretion" or leave a comment asking the user to confirm. (Note: write it in the document part outside the TOON format.)
+
+### Step 6: QA Verification (Quality Assurance)
+
+Verify that the created set of files conforms to the TARS 1.0.0 specification using the following criteria.
+
+1. **Token Density**: Are verbose descriptions and explanatory text eliminated, and is the context (character count) lightweight?
+2. **Referential Integrity**: Does every pointer (`@UID`) that is written point to a valid UID that actually exists in some other file or block (no dead links)?
+3. **Flat Structure**: Is the indentation kept from becoming deep and complicated? Is a flat "key-value" structure maintained?
+4. **Atomicity**: Is each `[rule:...]` block free of overly large branches or processing, and properly split with a pointer chain?
+
+## 3. Practical Conversion Workflow
+
+This is a practical workflow for converting a large rulebook efficiently and without omissions. It can be applied to any TTRPG system.
+
+### Step A: Identifying Source Files and Dividing into Phases
+
+1. **Identify the relevant files**: Use `find_by_name` and `grep_search` to identify all the source text files related to a specific topic (e.g., "combat", "magic", "items").
+2. **Task management**: Create phases (Phase) in `task.md`, and register the list of files to be created as tasks based on the identified source files.
+
+### Step B: Extraction and Synthesis
+
+When creating a new file from the source, do not simply copy and paste; integrate the information.
+
+1. **TOON structuring**: Organize the data in units of TOON block declarations (`[UID]`) and break it down into key-value form.
+2. **Gathering scattered information**:
+   - When a rule is described across multiple pages or chapters, combine them into one logical Topic, a single chain of pointers.
+3. **Checking cross-references**:
+   - When there is a description such as "see page XX", check whether the referenced item has already been converted or is included in a file that is yet to be converted. Assign an appropriate UID to the referenced item and link to it with `@`.
+   - Search for important terms and proper nouns with `grep_search`, and keep the translations and definitions consistent.
+
+### Step C: Coverage Verification
+
+After creating the files, check from the following viewpoints.
+
+1. **Comparison with the source**: Open the source file (such as text extracted from a PDF) and compare it with the file you created. Check that there are no paragraphs you skipped and no omissions in the description.
+2. **Completeness of lists**: For list data such as spells, items, and monsters, count and confirm that every item in the source is listed as a TOON block.
+3. **Task update**: Only after the verification is complete, mark the checkboxes in `task.md` with `[x]`.
+
+### Step D: Notes on Unresolved Matters (To-Do / FIXME)
+
+When you find something unclear during conversion, or a reference that cannot be implemented now (such as a pointer to a file that has not yet been created):
+
+- Leave a TOON comment such as `# TODO:` or `# FIXME:` inside the block.
+- If necessary, add subtasks to `task.md` so that you do not forget.

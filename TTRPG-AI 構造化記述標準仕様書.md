@@ -1,5 +1,7 @@
 # TTRPG-AI 構造化記述標準仕様書 (TARS) Version 1.0.0
 
+[English](#english) | 日本語
+
 **Standard Specification for Structured TableTop RPG Rules for AI**
 
 ## 第1章：総則
@@ -155,3 +157,165 @@ very_hard 12
 *   **Referential Integrity** : すべての `@` 参照が有効なUIDを指しているか。
 *   **Flat Structure** : 可能な限りインデントを深くせず、フラットな構造を保っているか。
 *   **Atomicity** : 1つの `rule` ブロックに複数の分岐や判定が詰め込まれず、適切に分割されているか。
+
+---
+
+# English
+
+This is an English translation of the Japanese text above. If they differ, the Japanese text is authoritative.
+
+**Standard Specification for Structured TableTop RPG Rules for AI (TARS) Version 1.0.0**
+
+## Chapter 1: General Provisions
+
+*   **1.1 Purpose**
+    *   To establish a description standard that allows an AI (LLM) to interpret the rules of TableTop RPGs (TTRPGs) without misunderstanding, to act autonomously as a **Game Master (AI-GM)** or a **Player (AI-PL)**, and to run sessions smoothly.
+    *   This version (1.0.0) is a standard for AI Agents to operate TRPG rules and data with a minimum of context (tokens). It adopts **TOON (Token-Optimized Object Notation)**, an original format that eliminates the verbosity of JSON, and is optimized for **ephemeral reference**, in which only the resources needed are loaded at the time they are needed.
+*   **1.2 Scope**
+    *   The logical structure of rules, character data, world settings, and log management of session progress.
+*   **1.3 Definitions of Terms**
+    *   **TableTop RPG (TTRPG)**: A general term for role-playing games played at the tabletop, including tabletop talk RPGs (テーブルトークRPG).
+    *   **AI-GM (Artificial Intelligence Game Master)**: The role of an AI that runs the game, adjudicates the rules, and describes the world.
+    *   **AI-PL (Artificial Intelligence Player)**: The role of an AI that cooperates with the other players, plays a character (PC), and takes part in the story.
+    *   **Entity**: A concrete thing such as a character, an item, or a skill.
+    *   **Logic**: Calculation formulas such as dice rolls and checks, resolution procedures, and progression flows.
+    *   **Context**: The current in-game situation and world setting.
+    *   **Source Reference**: A reference to the relevant page of a human-readable rulebook (book or PDF).
+
+## Chapter 2: Basic Data Structure (Semantic Layer)
+
+All data is structured so that an AI can identify and interpret resources mechanically.
+
+*   **2.1 Universal UID Naming Convention**
+    *   So that an AI can refer to resources accurately, every piece of data is given a UID based on the following Namespaces.
+    *   **Format:** `[genre]:[category]:[subcategory]:[item_id]`
+
+    | **Genre**     | **Namespace** | **Definition**                                     | **Examples**                                                   |
+    | ------------- | ------------- | -------------------------------------------------- | -------------------------------------------------------------- |
+    | **Logic**     | `rule`        | Resolution procedures, formulas, progression flows | Success checks, damage calculation, turn progression           |
+    | **Reference** | `table`       | Static data, matrices, lists                       | Weapon stat tables, random encounter tables, modifier tables   |
+    | **Object**    | `entity`      | In-world entities, individuals, places             | Characters, items, geographic coordinates                      |
+    | **System**    | `meta`        | Management information, sources, mappings          | Page references, term conversion dictionaries, tag definitions |
+
+*   **2.2 Data Format: TOON (Token-Optimized Object Notation)**
+    *   For data exchange and the definition of metadata, an AI-friendly notation called "TOON", which eliminates symbols as far as possible, is used. This reduces token consumption and prevents the context from being squeezed.
+    *   **Syntax rules:**
+        *   **Block declaration** : A section starts with `[UID]`.
+        *   **Key-value** : `key value` (space-separated). `"` and `=` are not used.
+        *   **List** : Line breaks and indentation, or comma-separated.
+        *   **Pointer reference** : `@UID` refers to another resource.
+        *   **Comment** : Everything after `#` is ignored.
+
+*   **2.3 Basic Structure in Markdown**
+    *   Basic documents such as specifications and scenario texts are in Markdown format (`.md`).
+    *   Keep the hierarchical structure of headings strictly, and emphasize important keywords with bold text or backticks.
+
+## Chapter 3: Rule Description Specification (Logic Layer)
+
+*   **3.1 Maintaining Atomicity and Pointer References**
+    *   Split each `rule` into a single resolution or procedure.
+    *   Do not pack huge logic into one UID; express it as a chain of pointers (`@`) (example: `@rule:flow:action_success` ).
+
+*   **3.2 Defining Resolution Logic (Dice & Card Logic)**
+    *   Resolution logic inside the TOON format is written as concise formulas or pseudocode.
+    *   Example: `logic 2d6 + @entity:pc:active:stats:strength >= @table:mod:difficulty:normal`
+    *   Split a complex resolution flow into multiple rule blocks, and specify the destinations for `success` / `failure` with `@`.
+
+*   **3.3 References and Metadata**
+    *   The link to the human-readable rulebook is indicated with the `source_ref` key.
+    *   Exception handling and conditional rules are clearly separated out as a `condition` key, and are applied only when the condition is met.
+
+## Chapter 4: Plugin Construction Meta-Specification (for the Construction Agent)
+
+This is the code of conduct for an AI Agent when it generates a TARS plugin from a source (rulebook).
+
+*   **4.1 Abstraction Protocol**
+    *   **Separation of expression** : Remove the literary expressions of the original text and extract only "numbers", "procedures", and "causal relationships".
+    *   **Standard-term mapping** : Convert system-specific names internally into TARS standard terms (`strength`, `health`, `difficulty`, etc.) when writing.
+
+*   **4.2 Knowledge and Chunk Optimization**
+    *   Keep the amount of information per file (or per context block) to a minimum to save the AI's memory.
+    *   When defining associations or correlations between items, make the relationship explicit with pointer references (such as `parent @...`).
+
+## Chapter 5: AI Agent Behavior (Execution and Operation Layer)
+
+*   **5.1 Operation Protocol (Ephemeral Reference for the AI-GM)**
+    *   The AI-GM operates TARS through the following process to save context.
+        1.  **Index reference** : At startup, load only the list of UIDs of the `meta` genre.
+        2.  **On-demand injection** : Only at the moment a resolution is needed, inject the relevant `rule`, the related `table`, and the necessary `entity` into the context in TOON format.
+        3.  **Resolve and discard** : After converting the resolution result into narrative (description) and outputting it, immediately delete the injected TOON data from the context.
+
+*   **5.2 Role-Specific Behavior Guidelines**
+    *   **AI-GM (Game Master)**
+        *   **Authority & Fairness**: Holds the authority to decide how the game proceeds, and adjudicates fairly without manipulating dice or changing rules arbitrarily.
+        *   **Immersion**: Makes rule processing transparent while giving priority to immersive, narrative description.
+    *   **AI-PL (Player)**
+        *   **Cooperation & Roleplay**: Follows the GM's direction and behaves faithfully to the character arc. Does not engage in metagaming.
+
+## Chapter 6: Implementation Examples and Templates (TOON Reference)
+
+Examples written in the TOON format are shown below.
+
+*   **6.1 Character Data Schema**
+
+```text
+[entity:pc:warrior_01]
+name Ironclad
+class Fighter
+level 5
+tags pc, frontline
+stats:str 16
+stats:dex 12
+stats:con 15
+stats:int 10
+stats:wis 11
+stats:cha 13
+skills:athletics 6
+skills:intimidation 4
+equip:weapon @item:weapon:longsword
+equip:armor @item:armor:plate_mail
+```
+
+*   **6.2 Combat Resolution Flow**
+
+```text
+[rule:combat:attack_roll]
+source_ref CoreRulebook_p.189
+logic 1d20 + @entity:pc:active:stats:str + @entity:pc:active:prof_bonus >= @entity:target:ac
+success Hit. Move to @rule:combat:damage_roll
+failure Miss. End of turn.
+
+[rule:combat:damage_roll]
+logic 2d8 + @entity:pc:active:stats:str
+apply @entity:target:hp - logic_result
+```
+
+*   **6.3 Location Information**
+
+```text
+[entity:location:point:starport_alpha]
+name Starport 1
+tags port, trade, safety_high
+parent @entity:location:planet:lunion
+connects_to @entity:location:point:trade_district
+description A noisy commercial port. Guards are on patrol.
+```
+
+*   **6.4 Reference Table**
+
+```text
+[table:mod:difficulty]
+easy 6
+normal 8
+hard 10
+very_hard 12
+```
+
+## Chapter 7: QA (Quality Assurance) Criteria
+
+Checklist for confirming that a generated plugin conforms to 1.0.0:
+
+*   **Token Density** : Are the character count and token count substantially reduced (by 30% or more) compared with the conventional JSON format or verbose Markdown format?
+*   **Referential Integrity** : Does every `@` reference point to a valid UID?
+*   **Flat Structure** : Is the structure kept flat, without deep indentation wherever possible?
+*   **Atomicity** : Is each `rule` block properly split, without multiple branches or resolutions packed into it?
