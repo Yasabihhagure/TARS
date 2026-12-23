@@ -10,6 +10,7 @@
 - 1.0.0（2026-11-06）：Kataribe のリポジトリに収録する際に、TARS 本体 1.0.0 と tars-mcp の読み方に合わせて直した（版の表記、UID の書き方、`.md` での注釈と TODO の書き方、動的参照の名前、QA での `tars_validate` の使い方、特定のツールに依存した記述、作った TARS の扱い）
   - 同じ 1.0.0 のまま、システムの定義ファイル `tars-system.toon` の作り方（Step 2）と確かめ方（Step 6）、TARS の保存先での読み込みを足した
   - 同じ 1.0.0 のまま（2026-12-20）、TARS 本体がデータの書き方を toon-format の TOON（仕様 4.4）に改め、UID の区切りを `.` にしたのに合わせて、例と書き方を直した（Step 2、Step 3 の「TOON の書き方の注意」、Step 5、Step 6、Step B、Step D、第4章「古い書き方からの移行」）
+  - 同じ 1.0.0 のまま（2026-12-23）、第4章に `-` を `_` に変えることと、そのために UID や id が重なったときは変換を止めることを足した
 
 > **作った TARS の扱い**：自分の持っているルールブックから作った TARS は、自分で使うためのものです。平文の `*.toon` と `*.md` のまま、tars-mcp の TARS の保存先（一括起動アプリの「設定」。定義ファイル `tars-system.toon` が要る）や `extra_plugins` で読み込みます。権利者の許諾なく配布・公開しないでください。出版社が製品として配布する場合は、[TARS 配布形式](TARS_DISTRIBUTION_FORMAT.md)を使います。
 
@@ -175,6 +176,7 @@ meta.system.definition:
 2026-12-20 より前の TARS（`[rule:combat:attack]` の見出しと `key value` の行、`.md` の ```` ```text ```` のブロック）は、今の tars-mcp では読めません。手で書き換えず、変換スクリプト `tars-convert`（[Kataribe の packages/tarsx](https://github.com/Yasabihhagure/kataribe-aigm/tree/main/packages/tarsx)）で新しい書き方に移します。
 
 - UID と `@参照` の `:` を `.` に、ブロックの中のコロン入りのキー（`stats:str`）をドット入りのキー（`stats.str`）に変える
+- UID の区切りの `-` を `_` に変える（変えたものは報告する）。そのために別の UID と同じになるとき（`rule:a-b:c` と `rule:a_b:c`。ファイルをまたいでも）は、変換の前後の違いとして両方の場所を報告し、終了コード 1 にする。先に、どちらかの UID を変えてから変換し直す。scenario-mcp のシナリオの npc と map の id も同じ
 - 同じキーの繰り返しと、キーだけの行＋字下げの行（リスト）を、配列にする。出目の表の行など、数字で始まるキーはクォートして残す
 - クォートが要る値をクォートする。行の途中のコメントは、その行の上の独立した行に移す
 - `.md` のブロックを ```` ```toon ```` のコードブロックに入れる。コードブロックの外の文章とコメントの中の `@参照` も新しい書き方にそろえる。閉じ忘れたコードブロック（開いたまま次の ```` ```text ```` が来る）は、直前の見出しの前で閉じて報告する。コードブロックの後ろに続けて書いた注釈（古い tars-mcp はキーとして読んでいた）は、データにせず文章として残して報告する
@@ -198,6 +200,7 @@ The top priority is **"no omissions, and no adding rules that are not in the ori
 - 1.0.0 (2026-11-06): When including this in the Kataribe repository, revised it to match the TARS core 1.0.0 and the way tars-mcp reads files (version notation, how to write UIDs, how to write annotations and TODOs in `.md`, names of dynamic references, how to use `tars_validate` in QA, descriptions that depended on specific tools, handling of the TARS you create)
   - Still 1.0.0: added how to create the system definition file `tars-system.toon` (Step 2) and how to check it (Step 6), and loading from the TARS folder
   - Still 1.0.0 (2026-12-20): following the TARS core changing its data notation to toon-format's TOON (specification 4.4) and the UID separator to `.`, revised the examples and how to write (Step 2, "Notes on writing TOON" in Step 3, Step 5, Step 6, Step B, Step D, Chapter 4 "Migrating from the old notation")
+  - Still 1.0.0 (2026-12-23): added to Chapter 4 that `-` is changed to `_`, and that the conversion stops when this makes UIDs or ids collide
 
 > **Handling of the TARS you create**: A TARS made from a rulebook you own is for your own use. Load it as plain-text `*.toon` and `*.md` from tars-mcp's TARS folder (the launcher's Settings; the definition file `tars-system.toon` is required) or with `extra_plugins`. Do not distribute or publish it without the permission of the rights holder. When a publisher distributes it as a product, use the [TARS Distribution Format](TARS_DISTRIBUTION_FORMAT.md).
 
@@ -363,6 +366,7 @@ When you find something unclear during conversion, or a reference that cannot be
 TARS made before 2026-12-20 (`[rule:combat:attack]` headings with `key value` lines, and ```` ```text ```` blocks in `.md`) cannot be read by the current tars-mcp. Do not rewrite them by hand; move them to the new notation with the conversion script `tars-convert` ([packages/tarsx in Kataribe](https://github.com/Yasabihhagure/kataribe-aigm/tree/main/packages/tarsx)).
 
 - It changes the `:` in UIDs and `@references` to `.`, and keys containing colons inside blocks (`stats:str`) to dotted keys (`stats.str`)
+- It changes `-` in UID segments to `_` (and reports what it changed). When this makes a UID the same as another (`rule:a-b:c` and `rule:a_b:c`, even across files), it reports both places as a difference between before and after the conversion and ends with exit code 1. Change one of the UIDs first, then convert again. The same applies to the npc and map ids of scenario-mcp scenarios
 - It turns repeated keys, and key-only lines with indented lines (lists), into arrays. Keys that start with a digit, such as the rows of a dice table, are kept with quotes
 - It quotes values that need quotes, and moves comments in the middle of a line to a separate line above it
 - It puts the blocks of `.md` into ```` ```toon ```` code blocks. It also changes the `@references` in the text outside code blocks and in comments to the new notation. A code block left unclosed (another ```` ```text ```` starts while it is open) is closed just before the heading that precedes that next block, and reported. An annotation written right after a code block (which the old tars-mcp read as a key) is not made into data but kept as text, and reported

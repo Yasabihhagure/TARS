@@ -13,6 +13,7 @@
 **変更の履歴**
 
 - 1.0.0（2026-12-23）：版の表記を草案 0.4 から 1.0.0 に改めた（中身は 0.4 と同じ）。TARS 本体の仕様書のファイル名を `TARS_SPECIFICATION.md` に改めた（ファイル名に版を入れない）
+  - 同じ 1.0.0 のまま（2026-12-23）、同じ出版社の `product_id` は `-` を `_` に置き換えても重ならないようにすること（1.7）と、重なった製品は tars-mcp がどちらも読まないこと（7.5）を足した
 - 0.4：参照実装の計画の段階で見つかった矛盾と不足を直した
   - 矛盾の修正：推奨の書式のシリアルの無作為の部分を 7 文字（35 ビット）とした（1.6）。`requiz` は平文の中身と複製鍵はそのままで、暗号化し直すとした（7.1）。見える透かしの UID を製品ごとに変え、namespace はプラグイン名として使うだけとした（3.4、7.5）。`reask_days: 0` の意味を「tars-mcp の起動より後に解錠した記録だけを使う」とした（6.3）
   - 不足の補い：`publisher_id` と `product_id` の書き方（1.7）、推奨の書式の見分け方と製品ごとの書式の設定（1.6）、Shamir の体の多項式（2.2、6.2）、出版社の鍵と `publisher_id` の照合と有効期間の判定（3.5）、展開後の合計の上限 `max_package_bytes`（3.1、7.5）、ヘッダーの知らない項目（3.1）、`kdf` の値の固定（6.3）、利用条件のブロックの数え方（3.3）、同じ製品の版違いと名前の衝突（7.5）、透かし点の識別子の細部、キー順の点、数字と参照の比較（5.2、5.4）、冗長度の指定（5.3）、照合の細部（7.3）、合言葉の渡し方と既定値（7.1）、失敗の待ち時間の記録（6.5）
@@ -120,6 +121,7 @@ AC26-7K3Q-M9XD
 - 使える文字：半角の英小文字 `a`〜`z`、数字 `0`〜`9`、`_`、`-`
 - 先頭は英小文字か数字。長さは 1〜64 文字（正規表現 `^[a-z0-9][a-z0-9_-]{0,63}$`）
 - TARS の UID の区切りには `-` を使えないため、見える透かしの UID（3.4）では、`-` を `_` に置き換えて使う
+- そのため、同じ出版社の `product_id` は、`-` を `_` に置き換えたときにほかの `product_id` と同じにならないようにする（`dungeon-rules` と `dungeon_rules` を両方使わない）。同じになる製品は、tars-mcp がどちらも読まない（7.5）
 
 ---
 
@@ -840,6 +842,7 @@ tars-pack detect <疑わしいファイル...> --product <秘密ファイル> --
 - 同じ `publisher_id` と `product_id` の `.tarsx` が複数あるときは、読み込める中で `product_version` がいちばん新しいもの（数字の組として比べる）を読み、ほかは理由を出して読まない
 - `namespace` が、ほかの製品や `plugins_dir`、`extra_plugins` のプラグイン、TARS の保存先のシステムの名前と同じときは、その製品を読まない（製品どうしで同じときは、どちらも読まない）
 - `namespace` はプラグイン名として使うだけで、UID には付かない。製品どうしやプラグインとの間で UID がぶつかったときは、今のプラグインどうしと同じく、先に読んだほうを残して `tars_validate` に重複として出す（見える透かしの UID は製品ごとに違う。3.4）
+- 見える透かしの UID（3.4）が、`-` を `_` に置き換えたために別の製品と同じになるとき（1.7）は、どちらの製品も読まない。理由は `file_errors` に出す（片方だけが重複として黙って消えないようにするため）
 
 **守ること**
 
@@ -993,6 +996,7 @@ This document defines a distribution format that lets publishers and distributor
 **Change history**
 
 - 1.0.0 (2026-12-23): Changed the version notation from draft 0.4 to 1.0.0 (the content is the same as 0.4). Changed the file name of the TARS core specification to `TARS_SPECIFICATION.md` (no version in the file name)
+  - Still 1.0.0 (2026-12-23): added that the `product_id`s of one publisher must not collide when `-` is replaced with `_` (1.7), and that tars-mcp loads neither of colliding products (7.5)
 - 0.4: Fixed contradictions and gaps found while planning the reference implementation
   - Contradictions fixed: the random part of the recommended serial format is now 7 characters (35 bits) (1.6). `requiz` keeps the plaintext content and the copy key as they are and re-encrypts (7.1). The UID of the visible watermark now differs per product, and namespace is used only as the plugin name (3.4, 7.5). `reask_days: 0` now means "use only unlock records made after tars-mcp was started" (6.3)
   - Gaps filled: how to write `publisher_id` and `product_id` (1.7); how to recognize the recommended format and the per-product format setting (1.6); the Shamir field polynomial (2.2, 6.2); matching the publisher key against `publisher_id` and checking the validity period (3.5); the limit on the total size after extraction, `max_package_bytes` (3.1, 7.5); unknown header fields (3.1); fixing the value of `kdf` (6.3); how usage policy blocks are counted (3.3); different versions of the same product and name collisions (7.5); details of watermark point identifiers, key-order points, and comparison of numbers and references (5.2, 5.4); specifying redundancy (5.3); details of detection (7.3); how the passphrase is passed and its default (7.1); recording the wait time after failures (6.5)
@@ -1100,6 +1104,7 @@ AC26-7K3Q-M9XD
 - Allowed characters: half-width lowercase letters `a`-`z`, digits `0`-`9`, `_`, and `-`
 - The first character is a lowercase letter or a digit. Length is 1 to 64 characters (regular expression `^[a-z0-9][a-z0-9_-]{0,63}$`)
 - Because `-` cannot be used as a TARS UID segment character, `-` is replaced with `_` in the UID of the visible watermark (3.4)
+- Therefore the `product_id`s of one publisher must not become the same as another `product_id` when `-` is replaced with `_` (do not use both `dungeon-rules` and `dungeon_rules`). tars-mcp loads neither of such products (7.5)
 
 ---
 
@@ -1822,6 +1827,7 @@ When a buyer tells the serial during an inquiry, they should use the serial disp
 - When there are several `.tarsx` with the same `publisher_id` and `product_id`, the one with the newest `product_version` among those that can be loaded (compared as a sequence of numbers) is read, and the others are not read and the reason is shown
 - When `namespace` is the same as the name of another product, of a plugin in `plugins_dir` or `extra_plugins`, or of a system in the TARS folder, that product is not loaded (when two products share it, neither is loaded)
 - `namespace` is used only as the plugin name and is not attached to UIDs. When UIDs collide between products or with plugins, as with current plugins among themselves, the one read first is kept and the other is reported in `tars_validate` as a duplicate (the UID of the visible watermark differs per product. See 3.4)
+- When the UID of the visible watermark (3.4) becomes the same as another product's because `-` is replaced with `_` (1.7), neither product is loaded, and the reason appears in `file_errors` (so that one of them does not silently disappear as a duplicate)
 
 **Things to observe**
 
