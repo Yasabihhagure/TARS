@@ -2,7 +2,7 @@
 
 [English](#english) | 日本語
 
-このドキュメントは、既存のTTRPGルールブックをTARS（[TTRPG-AI 構造化記述標準仕様書 1.0.0](TARS_SPECIFICATION_1.0.0.md)）形式に変換する際の作業手順と注意点をまとめたものです。
+このドキュメントは、既存のTTRPGルールブックをTARS（[TTRPG-AI 構造化記述標準仕様書 1.0.0](TARS_SPECIFICATION.md)）形式に変換する際の作業手順と注意点をまとめたものです。
 **「抜け漏れなく、かつ原文にないルールを勝手に追加しない（幻覚を見ない）」** ことを最優先とします。
 
 **変更の履歴**
@@ -63,7 +63,7 @@
 - `.toon`：ファイル全体が1つの TOON の文書。コメントは `#` で始まる行
 - `.md`：```` ```toon ```` のコードブロックの中だけが TARS のデータ。1つのコードブロックに複数のブロックを書いてよい。コードブロックの外（見出し・説明・注記）は人のための文章で、データとしては読まれない（```` ```text ```` や、コードブロックの外に直接書いたブロックは読まれない）
 
-**システムの定義ファイル**（[TARS 仕様書](TARS_SPECIFICATION_1.0.0.md) 4.3）: 変換したファイルを置くフォルダの最上位に、`tars-system.toon` を1つ作ります。この中の `id` がシステムの名前になり、シナリオの `rules` などにはこの名前を書きます。フォルダの名前を変えても、`id` は変わりません。
+**システムの定義ファイル**（[TARS 仕様書](TARS_SPECIFICATION.md) 4.3）: 変換したファイルを置くフォルダの最上位に、`tars-system.toon` を1つ作ります。この中の `id` がシステムの名前になり、シナリオの `rules` などにはこの名前を書きます。フォルダの名前を変えても、`id` は変わりません。
 
 ```toon
 meta.system.definition:
@@ -79,14 +79,14 @@ meta.system.definition:
 
 ### Step 3: TOONフォーマットへの変換実装 (Implementation in TOON)
 
-設計したUIDに基づき、`.toon` ファイル、または Markdown ファイルの ```` ```toon ```` のコードブロックの中に、**TOON (Token-Oriented Object Notation)**（toon-format の TOON。[TARS 仕様書](TARS_SPECIFICATION_1.0.0.md) 2.2）でデータを実装します。
+設計したUIDに基づき、`.toon` ファイル、または Markdown ファイルの ```` ```toon ```` のコードブロックの中に、**TOON (Token-Oriented Object Notation)**（toon-format の TOON。[TARS 仕様書](TARS_SPECIFICATION.md) 2.2）でデータを実装します。
 
 - **チェックリスト方式**: 実装したら `source_elements.md` の項目に `[x]` を付ける。
 - **TOONへの変換**:
   - 表形式データは、従来のMarkdownの表ではなく、UIDのブロックの中のキー・バリュー（例: `easy: 6`）か、TOON の表形式（例: `rows[3]{roll,result}:`）に変換する。
   - 「XXページ参照」や「XXへ移行」は、原文表記をそのままにせず、必ず `@UID`（ポインタ参照）を用いた記述（例: `@rule.flow.action_success`）へと置き換える。人間用のルールブックのページは `source_ref` キーに残す（例: `source_ref: CoreRulebook_p.189`。複数あるときは配列 `source_ref[2]: p.189,p.201`）。
   - ルール処理で「能力値+スキル」のような判定がある場合は、`logic` キーに擬似コードや数式として簡潔に記述する。1つの `rule` ブロックに `logic` は1つだけにする（同じキーは2回書けない）。
-- **TOON の書き方の注意**（toon-format の TOON の規則。詳しくは [TARS 仕様書](TARS_SPECIFICATION_1.0.0.md) 2.2）:
+- **TOON の書き方の注意**（toon-format の TOON の規則。詳しくは [TARS 仕様書](TARS_SPECIFICATION.md) 2.2）:
   - 書き方は `key: value`（コロンの後ろに空白1つ）。字下げは空白2つ。最上位のキーが UID で、その下に1段下げて中身を書く。
   - **コメントは行全体だけ**。`#` で始まる行だけがコメントになる。行の途中の `#`（例 `logic: 2d6  # TODO`）はコメントにならず、値の一部として読まれる。メモは独立した行に書く。
   - **クォートが要る値**: 半角のコロン `:`・カンマ `,`・`[ ]`・`{ }`・`"`・`\` を含む値、`-` か `#` で始まる値、数に見える値（`-20` など）、`true`・`false`・`null`、空の値、前後に空白がある値は、`"` で囲む。日本語の「、」「：」はそのままでよい。例: `example: "〈回避〉35%、修正+5: 出目87 → 92 で成功"`、`failure: "-20"`（数として扱いたいなら `failure: -20`）
@@ -190,7 +190,7 @@ This is an English translation of the Japanese text above. If they differ, the J
 
 **TARS Conversion Guidelines Version 1.0.0**
 
-This document summarizes the work procedure and points of caution for converting an existing TTRPG rulebook into the TARS ([Standard Specification for Structured TableTop RPG Rules for AI, Version 1.0.0](TARS_SPECIFICATION_1.0.0.md)) format.
+This document summarizes the work procedure and points of caution for converting an existing TTRPG rulebook into the TARS ([Standard Specification for Structured TableTop RPG Rules for AI, Version 1.0.0](TARS_SPECIFICATION.md)) format.
 The top priority is **"no omissions, and no adding rules that are not in the original text (no hallucination)"**.
 
 **Change history**
@@ -251,7 +251,7 @@ Split the files based on this.
 - `.toon`: The whole file is one TOON document. Comments are lines starting with `#`
 - `.md`: Only the inside of ```` ```toon ```` code blocks is TARS data. One code block may hold several blocks. Everything outside the code blocks (headings, explanations, notes) is text for people and is not read as data (```` ```text ```` blocks and blocks written directly outside a code block are not read)
 
-**The system definition file** ([TARS Specification](TARS_SPECIFICATION_1.0.0.md) 4.3): create one `tars-system.toon` at the top level of the folder holding the converted files. Its `id` becomes the system's name, and you write this name in a scenario's `rules` and so on. Renaming the folder does not change the `id`.
+**The system definition file** ([TARS Specification](TARS_SPECIFICATION.md) 4.3): create one `tars-system.toon` at the top level of the folder holding the converted files. Its `id` becomes the system's name, and you write this name in a scenario's `rules` and so on. Renaming the folder does not change the `id`.
 
 ```toon
 meta.system.definition:
@@ -267,14 +267,14 @@ meta.system.definition:
 
 ### Step 3: Implementation in TOON Format (Implementation in TOON)
 
-Based on the designed UIDs, implement the data in **TOON (Token-Oriented Object Notation)** (toon-format's TOON; [TARS Specification](TARS_SPECIFICATION_1.0.0.md) 2.2) in `.toon` files or inside ```` ```toon ```` code blocks in Markdown files.
+Based on the designed UIDs, implement the data in **TOON (Token-Oriented Object Notation)** (toon-format's TOON; [TARS Specification](TARS_SPECIFICATION.md) 2.2) in `.toon` files or inside ```` ```toon ```` code blocks in Markdown files.
 
 - **Checklist method**: Once something is implemented, mark its item in `source_elements.md` with `[x]`.
 - **Conversion to TOON**:
   - Tabular data is converted, not into the conventional Markdown table, but into key-values inside a UID block (example: `easy: 6`) or into TOON's tabular form (example: `rows[3]{roll,result}:`).
   - Do not leave "see page XX" or "go to XX" as written in the original; always replace them with a description that uses `@UID` (pointer reference) (example: `@rule.flow.action_success`). The page of the human-readable rulebook is kept in the `source_ref` key (example: `source_ref: CoreRulebook_p.189`; when there are several, an array `source_ref[2]: p.189,p.201`).
   - When a rule process has a resolution such as "ability score + skill", write it concisely as pseudocode or a formula in the `logic` key. Use only one `logic` per `rule` block (the same key cannot be written twice).
-- **Notes on writing TOON** (rules of toon-format's TOON; for details see [TARS Specification](TARS_SPECIFICATION_1.0.0.md) 2.2):
+- **Notes on writing TOON** (rules of toon-format's TOON; for details see [TARS Specification](TARS_SPECIFICATION.md) 2.2):
   - Write `key: value` (one space after the colon). Indent with two spaces. The top-level key is the UID, and its content is written one level below.
   - **Comments are whole-line only**. Only a line starting with `#` is a comment. A `#` in the middle of a line (e.g. `logic: 2d6  # TODO`) is not a comment; it is read as part of the value. Write notes on separate lines.
   - **Values that need quotes**: enclose in `"` any value that contains a half-width colon `:`, comma `,`, `[ ]`, `{ }`, `"` or `\`; that starts with `-` or `#`; that looks like a number (such as `-20`); that is `true`, `false` or `null`; that is empty; or that has leading or trailing spaces. Japanese 「、」「：」 can be written as they are. Examples: `example: "〈回避〉35%、修正+5: 出目87 → 92 で成功"`, `failure: "-20"` (write `failure: -20` if you want it treated as a number)

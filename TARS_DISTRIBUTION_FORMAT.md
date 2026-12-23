@@ -1,17 +1,18 @@
-# TARS 配布形式 仕様書（草案 0.4）
+# TARS 配布形式 仕様書 Version 1.0.0
 
 [English](#english) | 日本語
 
-**TARS Distribution Format — Draft 0.4**（2026-11-06）
+**TARS Distribution Format — Version 1.0.0**（2026-12-23）
 
 この文書は、出版社や発売元（以下「出版社」）が、AI で使いやすいルールデータとして TARS（TTRPG-AI 構造化記述標準 1.0.0）を**製品として販売する**ための配布形式を定めます。
 
 - 対象の読み手：出版社の技術担当、Kataribe（tars-mcp）の実装者
-- 位置づけ：TARS 本体（`TARS_SPECIFICATION_1.0.0.md`）に追加する、配布用の包み方の取り決め。TOON の書き方は TARS 本体（toon-format の TOON。2.2・2.4）に従い、この文書では変えない
-- 状態：草案。バイトの並びや項目名は、参照実装を作りながら変わることがある
+- 位置づけ：TARS 本体（`TARS_SPECIFICATION.md`）に追加する、配布用の包み方の取り決め。TOON の書き方は TARS 本体（toon-format の TOON。2.2・2.4）に従い、この文書では変えない
+- 状態：1.0.0。参照実装（Kataribe の tarsx・tars-pack・tars-key・tars-mcp）が使っている形。これから変えるときは版を上げ、変更の履歴に書く
 
 **変更の履歴**
 
+- 1.0.0（2026-12-23）：版の表記を草案 0.4 から 1.0.0 に改めた（中身は 0.4 と同じ）。TARS 本体の仕様書のファイル名を `TARS_SPECIFICATION.md` に改めた（ファイル名に版を入れない）
 - 0.4：参照実装の計画の段階で見つかった矛盾と不足を直した
   - 矛盾の修正：推奨の書式のシリアルの無作為の部分を 7 文字（35 ビット）とした（1.6）。`requiz` は平文の中身と複製鍵はそのままで、暗号化し直すとした（7.1）。見える透かしの UID を製品ごとに変え、namespace はプラグイン名として使うだけとした（3.4、7.5）。`reask_days: 0` の意味を「tars-mcp の起動より後に解錠した記録だけを使う」とした（6.3）
   - 不足の補い：`publisher_id` と `product_id` の書き方（1.7）、推奨の書式の見分け方と製品ごとの書式の設定（1.6）、Shamir の体の多項式（2.2、6.2）、出版社の鍵と `publisher_id` の照合と有効期間の判定（3.5）、展開後の合計の上限 `max_package_bytes`（3.1、7.5）、ヘッダーの知らない項目（3.1）、`kdf` の値の固定（6.3）、利用条件のブロックの数え方（3.3）、同じ製品の版違いと名前の衝突（7.5）、透かし点の識別子の細部、キー順の点、数字と参照の比較（5.2、5.4）、冗長度の指定（5.3）、照合の細部（7.3）、合言葉の渡し方と既定値（7.1）、失敗の待ち時間の記録（6.5）
@@ -198,7 +199,7 @@ info           = "TARSLIC v1 wrap|" + publisher_id + "|" + product_id + "|" + se
 | 位置 | 長さ | 内容 |
 |---|---|---|
 | 0 | 6 | マジック `54 41 52 53 58 00`（`TARSX` と NUL） |
-| 6 | 2 | 形式の版（u16）。この草案では `1` |
+| 6 | 2 | 形式の版（u16）。この版では `1` |
 | 8 | 4 | ヘッダーの長さ H（u32） |
 | 12 | H | ヘッダー（UTF-8 の JSON） |
 | 12+H | 8 | 本体の長さ P（u64） |
@@ -981,16 +982,17 @@ tars-pack detect <疑わしいファイル...> --product <秘密ファイル> --
 
 This is an English translation of the Japanese text above. If they differ, the Japanese text is authoritative.
 
-**TARS Distribution Format — Draft 0.4** (2026-11-06)
+**TARS Distribution Format — Version 1.0.0** (2026-12-23)
 
 This document defines a distribution format that lets publishers and distributors (hereinafter "publisher") **sell** TARS (TTRPG-AI Structured Description Standard 1.0.0) as a **product**, in the form of rule data that AI can use easily.
 
 - Intended readers: technical staff at publishers, and implementers of Kataribe (tars-mcp)
-- Position: an additional agreement on the packaging used for distribution, on top of the TARS core specification (`TARS_SPECIFICATION_1.0.0.md`). How TOON is written follows the TARS core (toon-format's TOON; 2.2 and 2.4) and is not changed by this document
-- Status: draft. Byte layouts and field names may change while the reference implementation is being built
+- Position: an additional agreement on the packaging used for distribution, on top of the TARS core specification (`TARS_SPECIFICATION.md`). How TOON is written follows the TARS core (toon-format's TOON; 2.2 and 2.4) and is not changed by this document
+- Status: 1.0.0. The form used by the reference implementation (Kataribe's tarsx, tars-pack, tars-key and tars-mcp). Any future change raises the version and is recorded in the change history
 
 **Change history**
 
+- 1.0.0 (2026-12-23): Changed the version notation from draft 0.4 to 1.0.0 (the content is the same as 0.4). Changed the file name of the TARS core specification to `TARS_SPECIFICATION.md` (no version in the file name)
 - 0.4: Fixed contradictions and gaps found while planning the reference implementation
   - Contradictions fixed: the random part of the recommended serial format is now 7 characters (35 bits) (1.6). `requiz` keeps the plaintext content and the copy key as they are and re-encrypts (7.1). The UID of the visible watermark now differs per product, and namespace is used only as the plugin name (3.4, 7.5). `reask_days: 0` now means "use only unlock records made after tars-mcp was started" (6.3)
   - Gaps filled: how to write `publisher_id` and `product_id` (1.7); how to recognize the recommended format and the per-product format setting (1.6); the Shamir field polynomial (2.2, 6.2); matching the publisher key against `publisher_id` and checking the validity period (3.5); the limit on the total size after extraction, `max_package_bytes` (3.1, 7.5); unknown header fields (3.1); fixing the value of `kdf` (6.3); how usage policy blocks are counted (3.3); different versions of the same product and name collisions (7.5); details of watermark point identifiers, key-order points, and comparison of numbers and references (5.2, 5.4); specifying redundancy (5.3); details of detection (7.3); how the passphrase is passed and its default (7.1); recording the wait time after failures (6.5)
@@ -1177,7 +1179,7 @@ One per serial (or common edition). The byte layout is as follows (integers are 
 | Offset | Length | Content |
 |---|---|---|
 | 0 | 6 | Magic `54 41 52 53 58 00` (`TARSX` and NUL) |
-| 6 | 2 | Format version (u16). `1` in this draft |
+| 6 | 2 | Format version (u16). `1` in this version |
 | 8 | 4 | Header length H (u32) |
 | 12 | H | Header (JSON in UTF-8) |
 | 12+H | 8 | Body length P (u64) |

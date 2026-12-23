@@ -9,6 +9,7 @@
 - 1.0.0（2026-11-06）：版の表記を β1 から 1.0.0 に改めた（配布形式のヘッダーの `tars_version` に使うため）。中身は β1 と同じ。ファイル名も `TTRPG-AI 構造化記述標準仕様書b1.md` から `TARS_SPECIFICATION_1.0.0.md` に改めた
   - 同じ 1.0.0 のまま、システムの定義ファイル `tars-system.toon` を足した（1.3、4.3、第7章。Kataribe の TARS の保存先と配布形式 3.6 で、システムを見分けるため）
   - 同じ 1.0.0 のまま（2026-12-20）、データの書き方を独自の形式（Token-Optimized Object Notation）から toon-format の TOON（Token-Oriented Object Notation、仕様 4.4）に改め、UID の区切りを `:` から `.` にした（1.1、1.3、2.1、2.2、2.4、3.1、3.2、4.2、4.3、第6章、第7章）。同じ名前の別の形式と取り違えないようにするため。2026-12-20 に公開した古い書き方の 1.0.0 は、利用者がいないことを確かめたうえで差し替え、版は変えない（2026-12-23）
+  - ファイル名を `TARS_SPECIFICATION_1.0.0.md` から `TARS_SPECIFICATION.md` に改めた（ファイル名に版を入れず、版は文書の中に書く。2026-12-23）
 
 ## 第1章：総則
 
@@ -232,6 +233,7 @@ This is an English translation of the Japanese text above. If they differ, the J
 - 1.0.0 (2026-11-06): Changed the version notation from β1 to 1.0.0 (to be used as `tars_version` in the header of the distribution format). The content is the same as β1. The file name was also changed from `TTRPG-AI 構造化記述標準仕様書b1.md` to `TARS_SPECIFICATION_1.0.0.md`
   - Still 1.0.0: added the system definition file `tars-system.toon` (1.3, 4.3, Chapter 7; so that systems can be recognized in Kataribe's TARS folder and in Distribution Format 3.6)
   - Still 1.0.0 (2026-12-20): changed the data notation from an original format (Token-Optimized Object Notation) to toon-format's TOON (Token-Oriented Object Notation, specification 4.4), and changed the UID separator from `:` to `.` (1.1, 1.3, 2.1, 2.2, 2.4, 3.1, 3.2, 4.2, 4.3, Chapter 6, Chapter 7), so that it is not confused with the other format of the same name. The 1.0.0 in the old notation published on 2026-12-20 was replaced after confirming it had no users, and the version is not changed (2026-12-23)
+  - Changed the file name from `TARS_SPECIFICATION_1.0.0.md` to `TARS_SPECIFICATION.md` (the version is written inside the document, not in the file name; 2026-12-23)
 
 ## Chapter 1: General Provisions
 

@@ -13,12 +13,12 @@ TARS (Standard Specification for Structured TableTop RPG Rules for AI) は、AI�
 ## 提供ドキュメント
 本リポジトリでは以下のドキュメントを提供しています。
 
-*   [`TARS_SPECIFICATION_1.0.0.md`](./TARS_SPECIFICATION_1.0.0.md)
+*   [`TARS_SPECIFICATION.md`](./TARS_SPECIFICATION.md)
     *   TARSの基本仕様、TOONの書き方、UID命名規則、システムの定義ファイル（`tars-system.toon`）、AIエージェントの運用プロトコルなどを定義したコア・ドキュメント（バージョン 1.0.0）。
 *   [`TARS_CONVERSION_GUIDE.md`](./TARS_CONVERSION_GUIDE.md)
     *   既存のTTRPGルールブックをTARS（TOONフォーマット）に変換・構造化するための、具体的な作業手順や原則、AIエージェント用ワークフローをまとめたガイドライン。古い書き方からの移行の手順も含みます。
 *   [`TARS_DISTRIBUTION_FORMAT.md`](./TARS_DISTRIBUTION_FORMAT.md)
-    *   TARS を製品として配布するための形式（`.tarsx`。署名・暗号化・解錠・透かし）の仕様書（草案 0.4）。
+    *   TARS を製品として配布するための形式（`.tarsx`。署名・暗号化・解錠・透かし）の仕様書（Version 1.0.0）。
 
 参照実装（tars-mcp、変換スクリプト `tars-convert` など）は [Kataribe](https://github.com/Yasabihhagure/kataribe-aigm) にあります。
 
@@ -47,12 +47,12 @@ TARS (Standard Specification for Structured TableTop RPG Rules for AI) is a stan
 ### Documents
 This repository provides the following documents.
 
-*   [`TARS_SPECIFICATION_1.0.0.md`](./TARS_SPECIFICATION_1.0.0.md)
+*   [`TARS_SPECIFICATION.md`](./TARS_SPECIFICATION.md)
     *   The core document defining the basic specification of TARS, how to write TOON, the UID naming rules, the system definition file (`tars-system.toon`), and the operating protocol for AI agents (version 1.0.0).
 *   [`TARS_CONVERSION_GUIDE.md`](./TARS_CONVERSION_GUIDE.md)
     *   Guidelines that set out concrete procedures, principles, and an AI-agent workflow for converting and structuring existing TTRPG rulebooks into TARS (TOON format). It also includes how to migrate from the old notation.
 *   [`TARS_DISTRIBUTION_FORMAT.md`](./TARS_DISTRIBUTION_FORMAT.md)
-    *   The specification of the format for distributing TARS as a product (`.tarsx`: signing, encryption, unlocking, watermarks) (draft 0.4).
+    *   The specification of the format for distributing TARS as a product (`.tarsx`: signing, encryption, unlocking, watermarks) (Version 1.0.0).
 
 The reference implementation (tars-mcp, the conversion script `tars-convert`, etc.) is in [Kataribe](https://github.com/Yasabihhagure/kataribe-aigm).
 
