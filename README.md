@@ -20,10 +20,10 @@ TARS (Standard Specification for Structured TableTop RPG Rules for AI) は、AI�
 *   [`TARS_DISTRIBUTION_FORMAT.md`](./TARS_DISTRIBUTION_FORMAT.md)
     *   TARS を製品として配布するための形式（`.tarsx`。署名・暗号化・解錠・透かし）の仕様書（Version 1.0.0）。
 
-参照実装（tars-mcp、変換スクリプト `tars-convert` など）は [Kataribe](https://github.com/Yasabihhagure/kataribe-aigm) にあります。
+参照実装（tars-mcp、変換スクリプト `tars-convert` など）は [Kataribe](https://github.com/Yasabihhagure/kataribe-aigm) で公開します（**準備中**。リポジトリはまだ空です）。
 
 ## 古い書き方について
-2026-12-20 に公開した最初の 1.0.0 は、独自の形式「Token-Optimized Object Notation」（`[rule:check:action]` の見出しと `key value` の行、UID の区切りは `:`）で書いていました。同じ名前の TOON と取り違えないよう、2026-12-23 に今の書き方に差し替えました（利用者がいないことを確かめたうえで、版は 1.0.0 のまま）。古い書き方の TARS は、`tars-convert` で新しい書き方に移せます（変換ガイド第4章）。
+2026-12-20 に公開した最初の 1.0.0 は、独自の形式「Token-Optimized Object Notation」（`[rule:check:action]` の見出しと `key value` の行、UID の区切りは `:`）で書いていました。同じ名前の TOON と取り違えないよう、2026-12-23 に今の書き方に差し替えました（利用者がいないことを確かめたうえで、版は 1.0.0 のまま）。古い書き方の TARS は、`tars-convert` で新しい書き方に移せます（準備中。変換ガイド第4章）。
 
 ## ライセンス・注意事項
 本リポジトリの文書は [Apache License 2.0](LICENSE) で提供します（日本語の参考訳: [LICENSE.ja.md](LICENSE.ja.md)。正は英語の原文）。
@@ -54,10 +54,10 @@ This repository provides the following documents.
 *   [`TARS_DISTRIBUTION_FORMAT.md`](./TARS_DISTRIBUTION_FORMAT.md)
     *   The specification of the format for distributing TARS as a product (`.tarsx`: signing, encryption, unlocking, watermarks) (Version 1.0.0).
 
-The reference implementation (tars-mcp, the conversion script `tars-convert`, etc.) is in [Kataribe](https://github.com/Yasabihhagure/kataribe-aigm).
+The reference implementation (tars-mcp, the conversion script `tars-convert`, etc.) will be published in [Kataribe](https://github.com/Yasabihhagure/kataribe-aigm) (**in preparation**; the repository is still empty).
 
 ### About the old notation
-The first 1.0.0 published on 2026-12-20 was written in an original format, "Token-Optimized Object Notation" (`[rule:check:action]` headings with `key value` lines, and `:` as the UID separator). To avoid confusion with the TOON of the same name, it was replaced with the current notation on 2026-12-23 (after confirming it had no users, keeping the version at 1.0.0). TARS in the old notation can be moved to the new notation with `tars-convert` (Chapter 4 of the conversion guide).
+The first 1.0.0 published on 2026-12-20 was written in an original format, "Token-Optimized Object Notation" (`[rule:check:action]` headings with `key value` lines, and `:` as the UID separator). To avoid confusion with the TOON of the same name, it was replaced with the current notation on 2026-12-23 (after confirming it had no users, keeping the version at 1.0.0). TARS in the old notation can be moved to the new notation with `tars-convert` (in preparation; Chapter 4 of the conversion guide).
 
 ### License and notes
 The documents in this repository are provided under the [Apache License 2.0](LICENSE) (Japanese reference translation: [LICENSE.ja.md](LICENSE.ja.md); the English original is authoritative).
