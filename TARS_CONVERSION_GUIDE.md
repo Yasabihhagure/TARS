@@ -128,7 +128,7 @@ meta.system.definition:
 5. **Atomicity (原子性)**: 1つの `rule` ブロックに大きすぎる分岐や処理が詰め込まれておらず、適切にポインタ連鎖で分割できているか。
 6. **System Definition**: フォルダの最上位に定義ファイル `tars-system.toon` があり、`id`・`name`・`tars_version` が書かれているか。
 
-**tars-mcp での確かめ方**: 作ったフォルダを TARS の保存先の下に置くか、tars-mcp の `extra_plugins` に登録し（[Kataribe の services/tars-mcp の README](https://github.com/Yasabihhagure/kataribe-aigm/blob/main/services/tars-mcp/README.md)）、`tars_validate` を呼びます。保存先では、定義ファイルが無い・書き方が誤っている・`id` がほかと重なるシステムは読まれず、`file_errors` や `notices` に理由が出ます（6）。TOON として読めない箇所・クォートが要るのに無い値・行の途中の `#`・コロン入りのキー・重複 UID（2）、解決できない参照（3）、UID の書き方の誤りが、ファイル名と行番号つきで返ります。1・4・5 は目で確かめます。
+**tars-mcp での確かめ方**: 作ったフォルダを TARS の保存先の下に置くか、tars-mcp の `extra_plugins` に登録し（[Kataribe の services/tars-mcp の README](https://github.com/Yasabihhagure/kataribe-aigm/blob/main/services/tars-mcp/README.md)。**準備中**で、まだ開けません）、`tars_validate` を呼びます。保存先では、定義ファイルが無い・書き方が誤っている・`id` がほかと重なるシステムは読まれず、`file_errors` や `notices` に理由が出ます（6）。TOON として読めない箇所・クォートが要るのに無い値・行の途中の `#`・コロン入りのキー・重複 UID（2）、解決できない参照（3）、UID の書き方の誤りが、ファイル名と行番号つきで返ります。1・4・5 は目で確かめます。
 
 ## 3. 実践的コンバート手順 (Practical Conversion Workflow)
 
@@ -173,7 +173,7 @@ meta.system.definition:
 
 ## 4. 古い書き方からの移行 (Migration)
 
-2026-12-20 より前の TARS（`[rule:combat:attack]` の見出しと `key value` の行、`.md` の ```` ```text ```` のブロック）は、今の tars-mcp では読めません。手で書き換えず、変換スクリプト `tars-convert`（[Kataribe の packages/tarsx](https://github.com/Yasabihhagure/kataribe-aigm/tree/main/packages/tarsx)）で新しい書き方に移します。
+2026-12-20 より前の TARS（`[rule:combat:attack]` の見出しと `key value` の行、`.md` の ```` ```text ```` のブロック）は、今の tars-mcp では読めません。手で書き換えず、変換スクリプト `tars-convert`（[Kataribe の packages/tarsx](https://github.com/Yasabihhagure/kataribe-aigm/tree/main/packages/tarsx)。**準備中**で、まだ開けません）で新しい書き方に移します。
 
 - UID と `@参照` の `:` を `.` に、ブロックの中のコロン入りのキー（`stats:str`）をドット入りのキー（`stats.str`）に変える
 - UID の区切りの `-` を `_` に変える（変えたものは報告する）。そのために別の UID と同じになるとき（`rule:a-b:c` と `rule:a_b:c`。ファイルをまたいでも）は、変換の前後の違いとして両方の場所を報告し、終了コード 1 にする。先に、どちらかの UID を変えてから変換し直す。scenario-mcp のシナリオの npc と map の id も同じ
@@ -318,7 +318,7 @@ Verify that the created set of files conforms to the TARS 1.0.0 specification us
 5. **Atomicity**: Is each `rule` block free of overly large branches or processing, and properly split with a pointer chain?
 6. **System Definition**: Is there a definition file `tars-system.toon` at the top level of the folder, with `id`, `name` and `tars_version` written?
 
-**How to check with tars-mcp**: Place the created folder under the TARS folder, or register it in tars-mcp's `extra_plugins` ([README of services/tars-mcp in Kataribe](https://github.com/Yasabihhagure/kataribe-aigm/blob/main/services/tars-mcp/README.md)), and call `tars_validate`. In the TARS folder, a system whose definition file is missing or malformed, or whose `id` overlaps with another, is not read, and the reason appears in `file_errors` or `notices` (6). It returns, with file names and line numbers, places that cannot be read as TOON, values that need quotes but have none, `#` in the middle of a line, keys containing colons, duplicate UIDs (2), unresolvable references (3), and mistakes in how UIDs are written. Check 1, 4 and 5 by eye.
+**How to check with tars-mcp**: Place the created folder under the TARS folder, or register it in tars-mcp's `extra_plugins` ([README of services/tars-mcp in Kataribe](https://github.com/Yasabihhagure/kataribe-aigm/blob/main/services/tars-mcp/README.md); **in preparation**, not available yet), and call `tars_validate`. In the TARS folder, a system whose definition file is missing or malformed, or whose `id` overlaps with another, is not read, and the reason appears in `file_errors` or `notices` (6). It returns, with file names and line numbers, places that cannot be read as TOON, values that need quotes but have none, `#` in the middle of a line, keys containing colons, duplicate UIDs (2), unresolvable references (3), and mistakes in how UIDs are written. Check 1, 4 and 5 by eye.
 
 ## 3. Practical Conversion Workflow (Practical Conversion Workflow)
 
@@ -363,7 +363,7 @@ When you find something unclear during conversion, or a reference that cannot be
 
 ## 4. Migrating from the Old Notation (Migration)
 
-TARS made before 2026-12-20 (`[rule:combat:attack]` headings with `key value` lines, and ```` ```text ```` blocks in `.md`) cannot be read by the current tars-mcp. Do not rewrite them by hand; move them to the new notation with the conversion script `tars-convert` ([packages/tarsx in Kataribe](https://github.com/Yasabihhagure/kataribe-aigm/tree/main/packages/tarsx)).
+TARS made before 2026-12-20 (`[rule:combat:attack]` headings with `key value` lines, and ```` ```text ```` blocks in `.md`) cannot be read by the current tars-mcp. Do not rewrite them by hand; move them to the new notation with the conversion script `tars-convert` ([packages/tarsx in Kataribe](https://github.com/Yasabihhagure/kataribe-aigm/tree/main/packages/tarsx); **in preparation**, not available yet).
 
 - It changes the `:` in UIDs and `@references` to `.`, and keys containing colons inside blocks (`stats:str`) to dotted keys (`stats.str`)
 - It changes `-` in UID segments to `_` (and reports what it changed). When this makes a UID the same as another (`rule:a-b:c` and `rule:a_b:c`, even across files), it reports both places as a difference between before and after the conversion and ends with exit code 1. Change one of the UIDs first, then convert again. The same applies to the npc and map ids of scenario-mcp scenarios
